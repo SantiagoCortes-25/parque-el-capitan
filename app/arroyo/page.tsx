@@ -101,17 +101,34 @@ export default function ArroyoPage() {
           </ul>
         </div>
 
-        {/* CTA */}
+        {/* CTA block */}
         <div className="mt-14 p-8 bg-forest-deep rounded-xl text-center">
           <p className="font-display italic font-light text-cream text-xl mb-5">
             La próxima jornada de limpieza es el 15 de mayo.
           </p>
-          <Link
-            href="/#voluntariado"
-            className="btn-primary btn-cream inline-flex"
-          >
-            Ver todas las actividades de voluntariado
-          </Link>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link href="/voluntariado" className="btn-primary btn-cream inline-flex">
+              Ver calendario de voluntariado
+            </Link>
+            <Link href="/contacto" className="btn-primary btn-outline-cream inline-flex">
+              Contáctanos
+            </Link>
+          </div>
+        </div>
+
+        {/* Related pages */}
+        <div className="mt-16 pt-10 border-t border-forest/15">
+          <p className="font-body text-xs text-ink-soft/40 uppercase tracking-widest mb-6">También te puede interesar</p>
+          <div className="grid sm:grid-cols-2 gap-4">
+            <Link href="/visita" className="group p-5 bg-cream-dark rounded-xl hover:bg-forest hover:text-cream transition-all">
+              <p className="font-body text-xs text-ink-soft/50 group-hover:text-cream/60 uppercase tracking-wide mb-1">Información</p>
+              <p className="font-body text-base font-600 text-forest-deep group-hover:text-cream">Planea tu visita →</p>
+            </Link>
+            <Link href="/actividades" className="group p-5 bg-cream-dark rounded-xl hover:bg-forest hover:text-cream transition-all">
+              <p className="font-body text-xs text-ink-soft/50 group-hover:text-cream/60 uppercase tracking-wide mb-1">Qué hacer</p>
+              <p className="font-body text-base font-600 text-forest-deep group-hover:text-cream">Actividades en el parque →</p>
+            </Link>
+          </div>
         </div>
       </section>
     </div>

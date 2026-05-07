@@ -1,6 +1,8 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
 
 const activities = [
   {
@@ -46,11 +48,7 @@ export default function ActividadesGrid() {
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) e.target.classList.add('visible')
-        })
-      },
+      (entries) => { entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('visible') }) },
       { threshold: 0.08 }
     )
     const els = sectionRef.current?.querySelectorAll('.animate-on-scroll')
@@ -59,26 +57,26 @@ export default function ActividadesGrid() {
   }, [])
 
   return (
-    <section
-      id="actividades"
-      ref={sectionRef}
-      className="bg-cream py-24 lg:py-32"
-      aria-labelledby="actividades-heading"
-    >
+    <section id="actividades" ref={sectionRef} className="bg-cream py-24 lg:py-32" aria-labelledby="actividades-heading">
       <div className="max-w-7xl mx-auto px-5 lg:px-8">
         {/* Header */}
-        <div className="max-w-2xl mb-12 lg:mb-16">
-          <h2
-            id="actividades-heading"
-            className="animate-on-scroll font-display font-light text-forest-deep h2-fluid mb-4"
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-12 lg:mb-16">
+          <div className="max-w-2xl">
+            <h2 id="actividades-heading" className="animate-on-scroll font-display font-light text-forest-deep h2-fluid mb-4">
+              Lo que puedes{' '}
+              <em className="italic text-moss">hacer aquí.</em>
+            </h2>
+            <p className="animate-on-scroll animate-on-scroll-delay-1 font-body text-ink-soft text-base lg:text-lg">
+              Áreas zonificadas para que peatones, corredores, ciclistas y mascotas convivan sin conflicto.
+            </p>
+          </div>
+          <Link
+            href="/actividades"
+            className="animate-on-scroll flex-shrink-0 inline-flex items-center gap-2 font-body text-sm font-600 text-moss hover:text-forest transition-colors group"
           >
-            Lo que puedes{' '}
-            <em className="italic text-moss">hacer aquí.</em>
-          </h2>
-          <p className="animate-on-scroll animate-on-scroll-delay-1 font-body text-ink-soft text-base lg:text-lg">
-            Áreas zonificadas para que peatones, corredores, ciclistas y mascotas convivan sin
-            conflicto.
-          </p>
+            Ver guía completa
+            <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" strokeWidth={2} />
+          </Link>
         </div>
 
         {/* Grid */}
@@ -88,21 +86,11 @@ export default function ActividadesGrid() {
               key={activity.name}
               className={`animate-on-scroll animate-on-scroll-delay-${(i % 3) + 1} activity-card bg-cream-dark rounded-xl overflow-hidden`}
             >
-              {/* Image */}
               <div className="relative h-60 overflow-hidden bg-moss">
-                <img
-                  src={activity.img}
-                  alt={activity.alt}
-                  className="w-full h-full object-cover card-img"
-                  loading="lazy"
-                />
+                <img src={activity.img} alt={activity.alt} className="w-full h-full object-cover card-img" loading="lazy" />
               </div>
-
-              {/* Content */}
               <div className="p-6">
-                <h3 className="font-body text-base font-700 text-forest-deep mb-2">
-                  {activity.name}
-                </h3>
+                <h3 className="font-body text-base font-700 text-forest-deep mb-2">{activity.name}</h3>
                 <p className="font-body text-sm text-ink-soft/75 leading-relaxed">{activity.desc}</p>
               </div>
             </article>
